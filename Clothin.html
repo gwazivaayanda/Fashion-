@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Capetown Threads | Premium Clothing & Shoes</title>
+  <!-- Google Fonts & simple reset -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* header / nav */
+    header {
+      background: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(2px);
+      background: rgba(255,255,255,0.96);
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logo h1 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      background: linear-gradient(135deg, #1e3c2c, #2b6e4f);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .logo span {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: #2c5f2d;
+      display: block;
+    }
+
+    .cart-icon {
+      position: relative;
+      cursor: pointer;
+      font-size: 1.8rem;
+      color: #1e3c2c;
+      transition: 0.2s;
+    }
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -12px;
+      background: #d97706;
+      color: white;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: bold;
+      padding: 2px 7px;
+      min-width: 20px;
+      text-align: center;
+    }
+
+    .hero {
+      background: #eef5ea;
+      margin: 24px 0 32px;
+      border-radius: 32px;
+      padding: 40px 28px;
+      text-align: center;
+    }
+    .hero h2 {
+      font-size: 2rem;
+      font-weight: 700;
+    }
+    .hero p {
+      margin: 12px 0;
+      color: #2d3e2b;
+    }
+    .delivery-badge {
+      background: #2b6e4f20;
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-top: 12px;
+    }
+
+    /* products grid */
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin: 32px 0 16px;
+      border-left: 6px solid #2b6e4f;
+      padding-left: 18px;
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 28px;
+      margin-bottom: 48px;
+    }
+    .product-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.15);
+    }
+    .product-img {
+      background: #f1f5f9;
+      height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: #2b6e4f;
+    }
+    .product-info {
+      padding: 18px 16px 20px;
+    }
+    .product-title {
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    .product-price {
+      font-weight: 700;
+      color: #2b6e4f;
+      margin: 8px 0;
+      font-size: 1.3rem;
+    }
+    .product-desc {
+      font-size: 0.85rem;
+      color: #475569;
+      margin-bottom: 16px;
+    }
+    .btn-add {
+      background: #0f2b1d;
+      color: white;
+      border: none;
+      padding: 10px 0;
+      width: 100%;
+      border-radius: 60px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-add:hover {
+      background: #2b6e4f;
+    }
+
+    /* cart sidebar */
+    .cart-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(3px);
+      z-index: 1000;
+      visibility: hidden;
+      opacity: 0;
+      transition: 0.2s;
+    }
+    .cart-overlay.open {
+      visibility: visible;
+      opacity: 1;
+    }
+    .cart-sidebar {
+      position: fixed;
+      right: 0;
+      top: 0;
+      width: 100%;
+      max-width: 450px;
+      background: white;
+      height: 100%;
+      box-shadow: -8px 0 30px rgba(0,0,0,0.2);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      z-index: 1001;
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+    }
+    .cart-overlay.open .cart-sidebar {
+      transform: translateX(0);
+    }
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 16px;
+      font-weight: 700;
+      font-size: 1.4rem;
+    }
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      margin: 20px 0;
+    }
+    .cart-item {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f0f2f5;
+    }
+    .cart-item-img {
+      background: #eef2ff;
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+    }
+    .cart-item-details {
+      flex: 1;
+    }
+    .cart-item-title {
+      font-weight: 600;
+    }
+    .cart-item-price {
+      font-size: 0.9rem;
+      color: #2b6e4f;
+    }
+    .cart-item-qty {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 6px;
+    }
+    .qty-btn {
+      background: #f1f5f9;
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .remove-item {
+      color: #b91c1c;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .cart-total {
+      border-top: 2px dashed #cbd5e1;
+      padding-top: 16px;
+      font-weight: 800;
+      font-size: 1.3rem;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .payment-methods {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin: 16px 0;
+      font-size: 1.8rem;
+      color: #1e293b;
+    }
+    .checkout-btn {
+      background: #1e3c2c;
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 60px;
+      color: white;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: 0.2s;
+    }
+    .checkout-btn:hover {
+      background: #0f2b1d;
+    }
+    .close-cart {
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+    .delivery-note {
+      font-size: 0.8rem;
+      text-align: center;
+      margin-top: 12px;
+      background: #fef9e3;
+      padding: 8px;
+      border-radius: 40px;
+    }
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      margin-top: 64px;
+      padding: 32px 0;
+      text-align: center;
+      border-radius: 32px 32px 0 0;
+    }
+    .phone-highlight {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #facc15;
+    }
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+      .hero h2 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="nav-bar">
+      <div class="logo">
+        <h1>🌿 Capetown Threads</h1>
+        <span>streetwear • comfort • local</span>
+      </div>
+      <div class="cart-icon" id="cartIcon">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="hero">
+    <h2>Fresh fits for Cape Town streets</h2>
+    <p>Authentic clothing & sneakers — delivered across Cape Town & surrounds 🚚</p>
+    <div class="delivery-badge">
+      <i class="fas fa-truck"></i> Same-day delivery in CT | Free over R800
+    </div>
+  </div>
+
+  <div class="section-title">
+    <i class="fas fa-tshirt"></i> Latest Arrivals
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+
+  <div class="section-title">
+    <i class="fas fa-shoe-prints"></i> Premium Footwear
+  </div>
+  <div class="products-grid" id="shoesGrid"></div>
+</main>
+
+<footer>
+  <div class="container">
+    <p><i class="fas fa-phone-alt"></i> <span class="phone-highlight">+27 61 782 0123</span> — Call or WhatsApp for orders & support</p>
+    <p><i class="fas fa-map-marker-alt"></i> Delivery in and around Cape Town: CBD, Southern Suburbs, Northern Suburbs, Atlantic Seaboard & more</p>
+    <p style="margin-top: 16px;">✅ Secure payments via PayPal, Visa, Mastercard | 100% safe checkout</p>
+    <p style="margin-top: 12px; font-size: 0.75rem;">© 2025 Capetown Threads — Streetwear that speaks Cape Town</p>
+  </div>
+</footer>
+
+<!-- Cart Sidebar -->
+<div id="cartOverlay" class="cart-overlay">
+  <div class="cart-sidebar">
+    <div class="cart-header">
+      <span><i class="fas fa-bag-shopping"></i> Your Cart</span>
+      <button class="close-cart" id="closeCartBtn">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItemsList">
+      <p style="text-align: center; color: #64748b;">Your cart is empty</p>
+    </div>
+    <div>
+      <div class="cart-total">
+        <span>Total:</span>
+        <span id="cartTotalAmount">R0</span>
+      </div>
+      <div class="payment-methods">
+        <i class="fab fa-cc-visa" title="Visa"></i>
+        <i class="fab fa-cc-mastercard" title="Mastercard"></i>
+        <i class="fab fa-cc-paypal" title="PayPal"></i>
+      </div>
+      <button class="checkout-btn" id="checkoutBtn"><i class="fas fa-lock"></i> Proceed to Checkout</button>
+      <div class="delivery-note">
+        <i class="fas fa-location-dot"></i> Delivery only in & around Cape Town • Contact <strong>+27617820123</strong> for urgent orders
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ---------- PRODUCT CATALOG (Clothing + Shoes) ----------
+  const products = [
+    // Clothing
+    { id: 1, name: "Cape Floral Hoodie", price: 590, category: "clothing", icon: "🧥", desc: "Soft fleece, CT skyline print" },
+    { id: 2, name: "Table Mountain Tee", price: 290, category: "clothing", icon: "👕", desc: "100% organic cotton, unisex" },
+    { id: 3, name: "Cargo Pants - Olive", price: 650, category: "clothing", icon: "👖", desc: "Utility fit, multiple pockets" },
+    { id: 4, name: "Denim Jacket (Washed)", price: 890, category: "clothing", icon: "🧥", desc: "Classic layer, Cape summer nights" },
+    // Shoes
+    { id: 5, name: "Retro Court Sneakers", price: 990, category: "shoes", icon: "👟", desc: "Leather upper, gum sole" },
+    { id: 6, name: "Urban Runners", price: 1190, category: "shoes", icon: "👟", desc: "Breathable mesh, cloud foam" },
+    { id: 7, name: "Slip-On Loafers", price: 490, category: "shoes", icon: "👞", desc: "Easy wear, premium canvas" },
+    { id: 8, name: "High-Top CT Edition", price: 1350, category: "shoes", icon: "👟", desc: "Limited edition, suede mix" }
+  ];
+
+  // Cart state
+  let cart = []; // { id, name, price, quantity, icon }
+
+  // Helper functions
+  function saveCart() {
+    localStorage.setItem("capetown_cart", JSON.stringify(cart));
+    updateCartUI();
+  }
+
+  function loadCart() {
+    const stored = localStorage.getItem("capetown_cart");
+    if(stored) {
+      try {
+        cart = JSON.parse(stored);
+      } catch(e) { cart = []; }
+    } else {
+      cart = [];
+    }
+    updateCartUI();
+  }
+
+  function addToCart(product) {
+    const existing = cart.find(item => item.id === product.id);
+    if(existing) {
+      existing.quantity += 1;
+    } else {
+      cart.push({
+        id: product.id,
+        name: product.name,
+        price: product.price,
+        quantity: 1,
+        icon: product.icon
+      });
+    }
+    saveCart();
+    // subtle visual feedback
+    const btn = document.querySelector(`.product-card[data-id='${product.id}'] .btn-add`);
+    if(btn) {
+      btn.innerHTML = '<i class="fas fa-check"></i> Added!';
+      setTimeout(() => {
+        if(btn) btn.innerHTML = '<i class="fas fa-cart-plus"></i> Add to cart';
+      }, 800);
+    }
+  }
+
+  function updateCartUI() {
+    // update cart count badge
+    const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+    document.getElementById('cartCount').innerText = totalItems;
+    
+    const cartContainer = document.getElementById('cartItemsList');
+    const totalSpan = document.getElementById('cartTotalAmount');
+    
+    if(cart.length === 0) {
+      cartContainer.innerHTML = '<p style="text-align: center; color: #64748b; padding: 24px;"><i class="fas fa-store"></i> Your cart is empty</p>';
+      totalSpan.innerText = 'R0';
+      return;
+    }
+    
+    let cartHtml = '';
+    let total = 0;
+    cart.forEach((item, idx) => {
+      const itemTotal = item.price * item.quantity;
+      total += itemTotal;
+      cartHtml += `
+        <div class="cart-item" data-cartid="${item.id}">
+          <div class="cart-item-img">${item.icon}</div>
+          <div class="cart-item-details">
+            <div class="cart-item-title">${escapeHtml(item.name)}</div>
+            <div class="cart-item-price">R${item.price}</div>
+            <div class="cart-item-qty">
+              <button class="qty-btn" data-id="${item.id}" data-delta="-1">-</button>
+              <span>${item.quantity}</span>
+              <button class="qty-btn" data-id="${item.id}" data-delta="1">+</button>
+              <button class="remove-item" data-id="${item.id}"><i class="fas fa-trash-alt"></i></button>
+            </div>
+          </div>
+          <div style="font-weight:600;">R${itemTotal}</div>
+        </div>
+      `;
+    });
+    cartContainer.innerHTML = cartHtml;
+    totalSpan.innerText = `R${total}`;
+    
+    // attach event listeners for qty buttons inside cart
+    document.querySelectorAll('.qty-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const id = parseInt(btn.getAttribute('data-id'));
+        const delta = parseInt(btn.getAttribute('data-delta'));
+        updateQuantity(id, delta);
+      });
+    });
+    document.querySelectorAll('.remove-item').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const id = parseInt(btn.getAttribute('data-id'));
+        removeCartItem(id);
+      });
+    });
+  }
+  
+  function updateQuantity(productId, delta) {
+    const index = cart.findIndex(i => i.id === productId);
+    if(index !== -1) {
+      const newQty = cart[index].quantity + delta;
+      if(newQty <= 0) {
+        cart.splice(index,1);
+      } else {
+        cart[index].quantity = newQty;
+      }
+      saveCart();
+    }
+  }
+  
+  function removeCartItem(productId) {
+    cart = cart.filter(i => i.id !== productId);
+    saveCart();
+  }
+  
+  function escapeHtml(str) {
+    return str.replace(/[&<>]/g, function(m) {
+      if(m === '&') return '&amp;';
+      if(m === '<') return '&lt;';
+      if(m === '>') return '&gt;';
+      return m;
+    });
+  }
+  
+  // render products into grids
+  function renderProducts() {
+    const clothingGrid = document.getElementById('productsGrid');
+    const shoesGrid = document.getElementById('shoesGrid');
+    const clothingItems = products.filter(p => p.category === 'clothing');
+    const shoesItems = products.filter(p => p.category === 'shoes');
+    
+    clothingGrid.innerHTML = clothingItems.map(p => `
+      <div class="product-card" data-id="${p.id}">
+        <div class="product-img">${p.icon}</div>
+        <div class="product-info">
+          <div class="product-title">${escapeHtml(p.name)}</div>
+          <div class="product-price">R${p.price}</div>
+          <div class="product-desc">${escapeHtml(p.desc)}</div>
+          <button class="btn-add" data-id="${p.id}"><i class="fas fa-cart-plus"></i> Add to cart</button>
+        </div>
+      </div>
+    `).join('');
+    
+    shoesGrid.innerHTML = shoesItems.map(p => `
+      <div class="product-card" data-id="${p.id}">
+        <div class="product-img">${p.icon}</div>
+        <div class="product-info">
+          <div class="product-title">${escapeHtml(p.name)}</div>
+          <div class="product-price">R${p.price}</div>
+          <div class="product-desc">${escapeHtml(p.desc)}</div>
+          <button class="btn-add" data-id="${p.id}"><i class="fas fa-cart-plus"></i> Add to cart</button>
+        </div>
+      </div>
+    `).join('');
+    
+    // attach add-to-cart events to all product buttons
+    document.querySelectorAll('.btn-add').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const productId = parseInt(btn.getAttribute('data-id'));
+        const product = products.find(p => p.id === productId);
+        if(product) addToCart(product);
+      });
+    });
+  }
+  
+  // ---------- PAYMENT MODAL & CHECKOUT (PayPal, Visa, Mastercard simulation) ----------
+  function showPaymentModal(orderTotal) {
+    // Create a modal that simulates payment selection: PayPal / Credit Card
+    const modalDiv = document.createElement('div');
+    modalDiv.style.position = 'fixed';
+    modalDiv.style.top = '0';
+    modalDiv.style.left = '0';
+    modalDiv.style.width = '100%';
+    modalDiv.style.height = '100%';
+    modalDiv.style.backgroundColor = 'rgba(0,0,0,0.7)';
+    modalDiv.style.display = 'flex';
+    modalDiv.style.alignItems = 'center';
+    modalDiv.style.justifyContent = 'center';
+    modalDiv.style.zIndex = '2000';
+    modalDiv.style.backdropFilter = 'blur(4px)';
+    
+    const cardStyle = `
+      background: white; max-width: 420px; width: 90%; border-radius: 32px; padding: 28px 24px; 
+      box-shadow: 0 25px 40px rgba(0,0,0,0.3); text-align: center; font-family: inherit;
+    `;
+    modalDiv.innerHTML = `
+      <div style="${cardStyle}">
+        <h3 style="margin-bottom: 12px;"><i class="fas fa-credit-card"></i> Complete payment</h3>
+        <p style="margin-bottom: 16px;">Order total: <strong style="font-size: 1.6rem;">R${orderTotal}</strong></p>
+        <p style="font-size: 0.9rem; background:#f1f5f9; padding: 8px; border-radius: 30px;">
+          <i class="fas fa-truck"></i> Delivery in Cape Town area only
+        </p>
+        <div style="display: flex; gap: 12px; justify-content: center; margin: 20px 0;">
+          <button id="paypalPayBtn" style="background:#0070ba; border:none; padding:12px 20px; border-radius:40px; color:white; font-weight:bold; width:45%;"><i class="fab fa-paypal"></i> PayPal</button>
+          <button id="cardPayBtn" style="background:#1e293b; border:none; padding:12px 20px; border-radius:40px; color:white; font-weight:bold; width:45%;"><i class="fas fa-credit-card"></i> Card</button>
+        </div>
+        <button id="closePaymentModal" style="background:transparent; border:none; color:#64748b; margin-top:12px; cursor:pointer;">Cancel</button>
+        <div id="paymentStatus" style="margin-top: 14px; font-size:0.85rem;"></div>
+      </div>
+    `;
+    document.body.appendChild(modalDiv);
+    
+    const closeModal = () => modalDiv.remove();
+    document.getElementById('closePaymentModal')?.addEventListener('click', closeModal);
+    
+    // Helper after payment success
+    function onPaymentSuccess(method) {
+      const statusDiv = document.getElementById('paymentStatus');
+      if(statusDiv) {
+        statusDiv.innerHTML = `<span style="color:#15803d;"><i class="fas fa-circle-check"></i> Payment successful via ${method}!<br>We'll deliver in Cape Town. Thank you 🧢</span>`;
+        statusDiv.style.fontWeight = '500';
+      }
+      // clear cart after 1.5 seconds and close modal, reset cart
+      setTimeout(() => {
+        cart = [];
+        saveCart();
+        closeModal();
+        alert(`✅ Order placed! We'll deliver within Cape Town. Contact ${document.querySelector('.phone-highlight')?.innerText || '+27617820123'} for updates.`);
+      }, 1800);
+    }
+    
+    document.getElementById('paypalPayBtn')?.addEventListener('click', () => {
+      // simulate paypal redirect / success
+      onPaymentSuccess('PayPal');
+    });
+    document.getElementById('cardPayBtn')?.addEventListener('click', () => {
+      // simulate visa/mastercard
+      onPaymentSuccess('Visa/Mastercard');
+    });
+  }
+  
+  // checkout handler
+  function handleCheckout() {
+    if(cart.length === 0) {
+      alert("Your cart is empty. Add some fresh Cape Town style first!");
+      return;
+    }
+    const total = cart.reduce((sum, i) => sum + (i.price * i.quantity), 0);
+    // Show payment modal
+    showPaymentModal(total);
+    // close cart sidebar after opening modal
+    closeCartSidebar();
+  }
+  
+  // Cart sidebar open/close
+  const overlay = document.getElementById('cartOverlay');
+  const cartIcon = document.getElementById('cartIcon');
+  const closeCartBtn = document.getElementById('closeCartBtn');
+  
+  function openCartSidebar() {
+    overlay.classList.add('open');
+  }
+  function closeCartSidebar() {
+    overlay.classList.remove('open');
+  }
+  
+  cartIcon.addEventListener('click', openCartSidebar);
+  closeCartBtn.addEventListener('click', closeCartSidebar);
+  overlay.addEventListener('click', (e) => {
+    if(e.target === overlay) closeCartSidebar();
+  });
+  
+  // checkout button event
+  document.getElementById('checkoutBtn').addEventListener('click', handleCheckout);
+  
+  // Initialize store
+  renderProducts();
+  loadCart();
+  
+  // Phone number display enhancement: ensure visible
+  // contact is already in footer and delivery badge
+</script>
+</body>
+</html>
